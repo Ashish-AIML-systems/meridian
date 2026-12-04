@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Meridian ML Observability: design tokens
+   The six supplied colours are the identity. Everything else is a tint or a
+   shade of one of them, or a warm neutral. Do not add new hues.
+
+   SEMANTICS (keep the same meaning on every page):
+     slate  #2D4354  primary series, current / production, navigation, primary buttons
+     olive  #73766A  healthy, data quality, supporting / reference series
+     peach  #FED7A5  selection, highlight, warning emphasis, important data points
+     terra  #9E6752  drift, errors, anomalies, degradation, challenger / comparison
+     mauve  #534145  experiments, previous versions, secondary series, type accents
+     ink    #20212B  primary text, dark analytical panels, code and logs
+   ========================================================================== */
+:root{
+  color-scheme:light;
+
+  /* --- core palette --- */
+  --slate:#2D4354;   --olive:#73766A;   --peach:#FED7A5;
+  --terra:#9E6752;   --mauve:#534145;   --ink:#20212B;
+
+  /* --- tints and shades (derived from the core six) --- */
+  --slate-700:#243846; --slate-600:#3A5468; --slate-300:#7F9AAD; --slate-100:#DCE4EA; --slate-50:#EDF1F4;
+  --olive-700:#55584D; --olive-300:#A3A692; --olive-100:#E6E7DF;
+  --peach-deep:#E4A95F; --peach-300:#FDE3C2; --peach-100:#FFF3E3;
+  --terra-700:#7C4A38; --terra-300:#C99480; --terra-100:#F2E1D8;
+  --mauve-300:#8A7A7E; --mauve-100:#E9E2E3;
+  --ink-2:#2A2C38; --ink-3:#363847; --ink-line:#3A3C4B;
+
+  /* --- warm neutrals --- */
+  --bg:#F6F2EB;        /* page */
+  --bg-2:#EEE8DD;      /* muted cream, wells, segmented tracks */
+  --surface:#FDFBF7;   /* cards */
+  --surface-2:#F7F2E9; /* table headers, hover */
+  --line:#E6DFD3;      /* hairlines */
+  --line-2:#D5CBBA;    /* controls, stronger separators */
+
+  /* --- text --- */
+  --text:var(--ink);
+  --text-2:var(--mauve);
+  --text-muted:#6C655F;
+  --text-faint:#8F8880;
+  --on-dark:#EDE6DA;
+  --on-dark-muted:rgba(237,230,218,.62);
+
+  /* --- status (palette only; same meaning everywhere) --- */
+  --st-ok:var(--olive);          --st-ok-bg:var(--olive-100);    --st-ok-fg:var(--olive-700);
+  --st-warn:var(--peach-deep);   --st-warn-bg:var(--peach-100);  --st-warn-fg:#7A4E12;
+  --st-crit:var(--terra);        --st-crit-bg:var(--terra-100);  --st-crit-fg:var(--terra-700);
+  --st-info:var(--slate);        --st-info-bg:var(--slate-100);  --st-info-fg:var(--slate);
+  --st-neutral:var(--mauve-300); --st-neutral-bg:var(--mauve-100); --st-neutral-fg:var(--mauve);
+
+  /* --- chart series (ordered; models keep a fixed colour) --- */
+  --c1:var(--slate); --c2:var(--terra); --c3:var(--olive); --c4:var(--mauve);
+  --c5:var(--peach-deep); --c6:var(--slate-300); --c7:var(--terra-300); --c8:var(--olive-300);
+  --grid:#E9E3D8; --axis:#6C655F;
+
+  /* --- type --- */
+  --font:'Geist','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SF Mono',Consolas,monospace;
+  --fs-11:11px; --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-16:16px; --fs-20:20px; --fs-24:24px; --fs-30:30px;
+
+  /* --- 4px spacing scale --- */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+
+  /* --- radius --- */
+  --r-ctl:7px; --r-card:11px; --r-major:15px;
+
+  /* --- shadows (kept small) --- */
+  --sh-1:0 1px 0 rgba(32,33,43,.04);
+  --sh-pop:0 14px 34px -10px rgba(32,33,43,.32),0 2px 6px rgba(32,33,43,.10);
+
+  /* --- layout --- */
+  --sb-w:252px; --top-h:52px;
+}

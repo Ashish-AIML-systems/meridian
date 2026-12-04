@@ -1,0 +1,44 @@
+/* Model comparison page */
+.mc-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mc-slot{position:relative;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);padding:10px 10px 10px 16px;min-width:0;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.mc-slot::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+.mc-slot .t{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.mc-slot .t b{font-size:13px;font-weight:620;line-height:1.25;overflow-wrap:anywhere}
+.mc-slot .v{font-size:12.5px;color:var(--text-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mc-slot .a{display:flex;gap:6px;align-items:center;margin-top:auto}
+.mc-slot.empty{border-style:dashed;background:var(--surface-2);color:var(--text-muted);align-items:center;justify-content:center;cursor:pointer;text-align:center;font-size:12.5px;font-weight:550}
+.mc-slot.empty:hover{background:var(--bg-2)}
+.mc-x{border:0;background:transparent;color:var(--text-muted);cursor:pointer;width:22px;height:22px;border-radius:5px;display:grid;place-items:center;flex:none}
+.mc-x:hover{background:var(--bg-2);color:var(--text)}
+.mc-base{font-size:10.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);background:var(--slate-50);border-radius:4px;padding:1px 6px}
+.mc-list{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface)}
+.mc-grp{position:sticky;top:0;background:var(--surface-2);padding:5px 10px;font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.mc-item{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 10px;text-align:left;cursor:pointer;font-size:13px}
+.mc-item:hover:not(:disabled){background:var(--peach-100)}
+.mc-item:disabled{opacity:.45;cursor:not-allowed}
+.mc-item .sc{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--text-muted);font-size:12px}
+.mc-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.mc-tbl th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2);background:var(--surface-2);vertical-align:bottom;font-weight:400}
+.mc-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mc-tbl td.k{color:var(--text);white-space:nowrap}
+.mc-tbl td.k .sub{display:block;font-size:11.5px;color:var(--text-muted)}
+.mc-tbl td.v{font-variant-numeric:tabular-nums}
+.mc-tbl td.v .sub{display:block}
+.mc-tbl td.mc-best{background:var(--peach);font-weight:650}
+.mc-tbl tr.sec td{background:var(--surface-2);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;color:var(--text-muted);padding:6px 12px}
+.mc-tbl .sub{font-size:11.5px;color:var(--text-muted);font-weight:400}
+.mc-vh{display:flex;gap:8px;align-items:flex-start;min-width:110px}
+.mc-vh i{width:9px;height:9px;border-radius:2px;margin-top:5px;flex:none}
+.mc-vh b{display:block;font-size:13px;font-weight:620;line-height:1.25}
+.mc-vh span{display:block;font-size:11.5px;color:var(--text-muted);font-weight:400}
+.mc-ins{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--ink-line)}
+.mc-ins:last-child{border-bottom:0}
+.mc-ins .mk{width:8px;height:8px;border-radius:2px;margin-top:6px;flex:none}
+.mc-ins b{display:block;font-size:13px;font-weight:620;margin-bottom:2px}
+.mc-ins p{font-size:12.5px;line-height:1.5;color:var(--on-dark-muted)}
+.mc-rec-list{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.mc-rec-list div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(32,33,43,.15)}
+@media (max-width:1024px){.mc-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.mc-insw{max-height:none!important;overflow:visible!important}.mc-slots{grid-template-columns:1fr}.mc-tbl td.k{white-space:normal}}
+
+.mc-insw{max-height:330px;overflow:auto;padding-right:6px}

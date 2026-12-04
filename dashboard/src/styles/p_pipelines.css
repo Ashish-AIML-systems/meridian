@@ -1,0 +1,6 @@
+/* Pipelines page */
+.pl-rib{display:inline-flex;gap:2px;align-items:center;vertical-align:middle}
+.pl-rib i{display:inline-block;width:7px;height:16px;border-radius:2px;background:var(--olive-300)}
+.pl-rib i.failed{background:var(--terra)}
+.pl-rib i.running{background:var(--slate)}
+.pl-page .panel.peach .code{color:#F0C9BA}

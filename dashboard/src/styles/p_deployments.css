@@ -1,0 +1,39 @@
+/* Deployments page: every class is prefixed .dep- */
+.dep-locked{display:inline-flex}
+.dep-locked .btn{pointer-events:none}
+.dep-sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none;margin-top:4px}
+.dep-link{color:var(--text);text-decoration:none}
+.dep-link:hover{text-decoration:underline;color:var(--slate)}
+.dep-tbl .dt{font-size:12.5px}
+.dep-tbl .dt th,.dep-tbl .dt td{padding-left:9px;padding-right:9px}
+.dep-tbl .dt th{font-size:10.5px;letter-spacing:.03em;white-space:normal;line-height:1.25;vertical-align:bottom}
+.dep-tbl .dt td.nw{white-space:nowrap}
+.dep-tbl .dt td .sub{line-height:1.3;margin-top:1px}
+.dep-u{display:flex;flex-direction:column;gap:4px;min-width:64px}
+.dep-u b{font-size:12.5px;font-weight:620;line-height:1}
+.dep-att{display:block;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:1px solid rgba(32,33,43,.14)}
+.dep-att:first-child{padding-top:0}
+.dep-att:last-child{border-bottom:0;padding-bottom:0}
+.dep-att b{font-size:13.5px}
+.dep-att:hover b{text-decoration:underline}
+.dep-att .why{display:block;font-size:12.5px;color:rgba(32,33,43,.78);margin-top:2px;line-height:1.35}
+.dep-badges{margin-top:-4px}
+.dep-sep{width:1px;height:16px;background:var(--line-2);margin:0 4px}
+.dep-rings{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 8px;justify-items:center}
+.dep-ring{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dep-ring-l{font-size:12px;color:var(--text-muted);font-weight:550}
+.dep-ring-off{width:88px;height:88px;border-radius:50%;border:1.5px dashed var(--line-2);display:grid;place-items:center;background:var(--surface-2)}
+.dep-ring-off span{font-size:11.5px;color:var(--text-faint);font-weight:600}
+.dep-cells{display:flex;flex-wrap:wrap;gap:5px}
+.dep-cell{display:block;width:26px;height:26px;border-radius:5px;border:1.5px dashed var(--line-2);background:transparent}
+.dep-cell.min{border:1.5px solid var(--line-2);background:var(--bg-2)}
+.dep-cell.ready{border:0;background:var(--slate)}
+.dep-cell.wait{border:0;background:var(--peach)}
+.panel.ink .stat-row .s b{color:var(--on-dark)}
+.dep-rg .ring-c b{font-size:15px;letter-spacing:-.02em}
+
+.dep-tdc{min-width:0}
+@media (max-width:640px){.dt.stack td .dep-tdc{text-align:right}.dt.stack td .dep-tdc .row,.dt.stack td .dep-tdc .dep-u{justify-content:flex-end}.dt.stack td .dep-tdc .sub{display:block}}
+
+.dep-note{background:var(--slate-50);border-color:var(--slate-100);color:var(--slate);align-items:flex-start}
+.dep-note>div{flex:1;min-width:0}
