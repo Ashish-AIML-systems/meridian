@@ -1,0 +1,19 @@
+{
+  "source": "Transcribed from the Colab training log of run main_10k (the log lines, not metrics.jsonl).",
+  "n_train_pairs": 10000,
+  "n_val_pairs": 1000,
+  "n_test_pairs": 2339,
+  "parameters": 185012737,
+  "effective_batch_pairs": 32,
+  "seed": 42,
+  "split_seed": 42,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.0",
+  "dataset": {
+    "repo": "Anthropic/hh-rlhf",
+    "subset": "helpful-base",
+    "commit": "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa",
+    "raw_rows": {"train": 43835, "test": 2354}
+  },
+  "model": {"name": "microsoft/deberta-v3-base", "snapshot": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"}
+}

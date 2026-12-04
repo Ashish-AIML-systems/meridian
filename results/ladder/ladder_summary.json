@@ -1,0 +1,14 @@
+{
+  "source": "Transcribed from the output of `python -m src.training.sanity` (stages 1-6, then the gate stage) on the Colab T4 before main_10k was started.",
+  "stages": {
+    "env": {"passed": 3, "warned": 0, "failed": 0},
+    "model": {"passed": 2, "warned": 1, "failed": 0},
+    "data": {"passed": 6, "warned": 0, "failed": 0},
+    "init": {"passed": 7, "warned": 0, "failed": 0},
+    "grad": {"passed": 6, "warned": 0, "failed": 0},
+    "overfit": {"passed": 1, "warned": 0, "failed": 0},
+    "gate": {"passed": 6, "warned": 0, "failed": 0}
+  },
+  "overfit_loss_by_step": [0.5816, 0.6401, 0.4076, 0.2184, 0.0820, 0.0312],
+  "warning_note": "The one warning is a heuristic (embedding row-norm spread 0.056 against a cutoff of 0.08). The load report showed 198/198 encoder tensors loaded with 0 missing."
+}

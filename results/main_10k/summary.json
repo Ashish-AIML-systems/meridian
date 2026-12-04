@@ -1,0 +1,35 @@
+{
+  "run_name": "main_10k",
+  "best_checkpoint_step": 250,
+  "best_selection_rule": "val_acc",
+  "val_at_best": {
+    "acc": 0.686,
+    "loss": 0.5850008539654689,
+    "n_pairs": 1000,
+    "margin_mean": 0.4663973018452525,
+    "margin_std": 0.9637417501680382,
+    "margin_median": 0.37196895480155945,
+    "margin_p10": -0.6341199696063995,
+    "margin_p90": 1.772553014755249
+  },
+  "test": {
+    "acc": 0.6618212911500642,
+    "loss": 0.5982633215033477,
+    "margin_mean": 0.4441384527977204,
+    "ece": 0.020601549276882174
+  },
+  "train_seconds_this_session": 1156.7,
+  "total_steps": 313,
+  "peak_gpu_mem_gb": 8.19,
+  "gpu": "Tesla T4",
+  "vram_gb": 14.56,
+  "precision": "fp16",
+  "n_train_pairs": 10000,
+  "pooling": "cls_resp",
+  "lr_encoder": 1.5e-05,
+  "lr_head": 0.0002,
+  "effective_batch_pairs": 32,
+  "epochs": 1,
+  "longer_wins_baseline_test_acc": 0.6008978195810175,
+  "beats_length_baseline": true
+}

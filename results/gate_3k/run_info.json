@@ -1,0 +1,6 @@
+{
+  "source": "Transcribed from the Colab output of the learning gate. The test sample is only 500 pairs, so its accuracy is noisy.",
+  "n_train_pairs": 3000,
+  "n_val_pairs": 1000,
+  "n_test_pairs": 500
+}

@@ -1,0 +1,5 @@
+{
+  "source": "The v1 runs (code before the fixes). Test split: 2,339 pairs, the same split v2 is scored on. Test margin std was 0.00031 (main_10k) and 0.00072 (smoke_3k).",
+  "n_test_pairs": 2339,
+  "test_margin_std": {"smoke_3k": 0.0007169362676805429, "main_10k": 0.0003099718518526864}
+}

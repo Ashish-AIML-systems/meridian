@@ -1,0 +1,35 @@
+{
+  "run_name": "gate_3k",
+  "best_checkpoint_step": 175,
+  "best_selection_rule": "val_acc",
+  "val_at_best": {
+    "acc": 0.678,
+    "loss": 0.6083894966314495,
+    "n_pairs": 1000,
+    "margin_mean": 0.36642795298621056,
+    "margin_std": 0.8628070091610679,
+    "margin_median": 0.28526583313941956,
+    "margin_p10": -0.6617368221282959,
+    "margin_p90": 1.5652799487113953
+  },
+  "test": {
+    "acc": 0.626,
+    "loss": 0.6205494576852063,
+    "margin_mean": 0.3384349527284503,
+    "ece": 0.06514831915997997
+  },
+  "train_seconds_this_session": 631.7,
+  "total_steps": 188,
+  "peak_gpu_mem_gb": 8.17,
+  "gpu": "Tesla T4",
+  "vram_gb": 14.56,
+  "precision": "fp16",
+  "n_train_pairs": 3000,
+  "pooling": "cls_resp",
+  "lr_encoder": 1.5e-05,
+  "lr_head": 0.0002,
+  "effective_batch_pairs": 16,
+  "epochs": 1,
+  "longer_wins_baseline_test_acc": 0.571,
+  "beats_length_baseline": true
+}

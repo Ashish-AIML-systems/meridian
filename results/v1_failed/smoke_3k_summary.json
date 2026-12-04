@@ -1,0 +1,29 @@
+{
+  "run_name": "smoke_3k",
+  "best_checkpoint_step": 80,
+  "best_selection_rule": "val_acc",
+  "val_at_best": {
+    "acc": 0.5275,
+    "loss": 0.6931189253357132,
+    "n_pairs": 1000,
+    "margin_mean": 5.6640625e-05,
+    "margin_std": 0.0007193733497686871,
+    "margin_median": 0.0,
+    "margin_p10": -0.0009765625,
+    "margin_p90": 0.0009765625
+  },
+  "test": {
+    "acc": 0.49743480119709277,
+    "loss": 0.6931532987639447,
+    "margin_mean": -1.2107871953826421e-05,
+    "ece": 0.0026845030804175077
+  },
+  "train_seconds_this_session": 1048.5,
+  "total_steps": 94,
+  "peak_gpu_mem_gb": 6.84,
+  "gpu": "Tesla T4",
+  "vram_gb": 14.56,
+  "precision": "bf16",
+  "n_train_pairs": 3000,
+  "longer_wins_baseline_test_acc": 0.6008978195810175
+}
