@@ -1,0 +1,12 @@
+# Final run: ~40,000 training pairs (nearly all of helpful-base after val/test removal), 1 epoch, ~1,250 steps.
+# Start only after main_10k shows real learning. Resumable: rerun the same command after a Colab disconnect.
+base: base.yaml
+run_name: full_40k
+
+data:
+  train_pairs: 40000
+
+train:
+  epochs: 1
+  eval_every_steps: 150
+  save_every_steps: 150

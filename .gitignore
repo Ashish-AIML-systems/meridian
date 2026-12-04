@@ -1,0 +1,44 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+*.key
+
+# Data (keep folder placeholders only)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model checkpoints and experiment artifacts
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+mlruns/
+experiments/results/*
+!experiments/results/.gitkeep
+
+# Caches
+.cache/
+.huggingface/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Packaging output
+dist/

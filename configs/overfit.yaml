@@ -1,0 +1,20 @@
+# Pipeline sanity check (~2-3 min on a T4): can the model overfit 64 pairs?
+# Healthy: train loss falls far below 0.693 and train accuracy approaches 1.0.
+# If it cannot, something is broken in the pipeline/optimization, not in the amount of data.
+# Validation/test metrics here are meaningless (64 pairs); look at train loss/acc in metrics.jsonl.
+base: base.yaml
+run_name: overfit_64
+
+data:
+  train_pairs: 64
+  val_pairs: 64
+  test_pairs: 64
+
+train:
+  epochs: 15
+  batch_size: 4
+  grad_accum: 2            # 8 pairs per step -> 8 steps/epoch, 120 steps total
+  eval_every_steps: 40
+  save_every_steps: 100000
+  log_every_steps: 5
+  collapse_patience: 0     # overfit check: do not auto-stop

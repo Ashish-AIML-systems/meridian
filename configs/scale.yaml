@@ -1,0 +1,12 @@
+# Scale-up run: 30,000 training pairs (use 20,000 for a middle point).
+# Only run this if main_10k results and Colab compute justify it.
+base: base.yaml
+run_name: scale_30k
+
+data:
+  train_pairs: 30000
+
+train:
+  epochs: 1
+  eval_every_steps: 100
+  save_every_steps: 200

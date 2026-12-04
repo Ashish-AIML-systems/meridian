@@ -1,0 +1,19 @@
+# PreferenceLab dependencies.
+# Colab already ships torch (with CUDA), numpy, pandas, scikit-learn, matplotlib and tqdm; do NOT reinstall torch there.
+# Locally, install a CUDA build of torch first from https://pytorch.org/get-started/locally/
+#
+# torch>=2.6 is needed because microsoft/deberta-v3-base ships weights as pytorch_model.bin.
+
+transformers>=4.44
+huggingface_hub>=0.24
+sentencepiece>=0.2.1,<0.2.3   # DeBERTa-v3 tokenizer. PINNED: 0.2.3 needs protobuf>=7.36.1, but Colab ships 6.33.x,
+                              # which makes transformers fail with "incompatible Protobuf Gencode/Runtime versions".
+protobuf               # needed by transformers to convert the sentencepiece tokenizer (do not upgrade past what Colab has)
+tiktoken               # some transformers versions import it while converting tokenizers
+numpy
+pandas
+pyyaml
+tqdm
+matplotlib
+scikit-learn
+pytest

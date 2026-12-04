@@ -1,0 +1,50 @@
+# Shared settings. Run presets (gate / smoke / main / scale / full) override only what differs.
+# Values here are starting points to benchmark, not tuned results.
+#
+# v2 changes (the first v1 runs scored ~50% = coin flip, loss stuck at ln2 = 0.6931):
+#   * pooling mean -> cls_resp: chosen/rejected share the whole prompt, so mean-over-everything diluted the signal
+#   * lr_encoder 2e-5 -> 1.5e-5, warmup 6% -> 10%, 1 epoch (HH-RLHF labels are noisy; more data beats more epochs)
+#   * learning_check: abort a run that is still at coin-flip accuracy at step 150, instead of burning hours
+
+seed: 42
+
+data:
+  hf_repo: Anthropic/hh-rlhf          # MIT-licensed on the Hub; re-check the dataset card before use
+  hf_revision: null                   # null = latest; pin a commit SHA for strict reproducibility
+  subsets: [helpful-base]             # helpfulness comparisons only. Others: helpful-online, helpful-rejection-sampled
+  split_seed: 42
+  val_pairs: 1000                     # identical across presets, so train subsets are nested and val is fixed
+  test_pairs: null                    # null = full official test split (after leakage removal)
+  max_len: 512                        # total tokens per (prompt, response) sequence incl. special tokens
+  max_response_tokens: 256            # response is truncated first; the prompt is left-truncated to fit the rest
+
+model:
+  name: microsoft/deberta-v3-base
+  pooling: cls_resp                   # cls_resp | resp_mean | cls | mean   (see src/models/reward_model.py: pool_hidden)
+  head_hidden: 768
+  head_dropout: 0.1
+  gradient_checkpointing: false       # turn on if you hit CUDA OOM (slower, less VRAM)
+
+train:
+  epochs: 1
+  batch_size: 4                       # preference PAIRS per micro-batch (2x this many sequences)
+  grad_accum: 8                       # effective batch = batch_size * grad_accum pairs
+  lr_encoder: 1.5e-5
+  lr_head: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.10
+  max_grad_norm: 1.0
+  precision: auto                     # auto | bf16 | fp16 | fp32  (auto: bf16 on Ampere+, fp16 on a T4)
+  eval_every_steps: 50                # optimizer steps
+  save_every_steps: 100               # resumable "last" checkpoint (model + optimizer)
+  best_metric: val_acc                # val_acc | val_loss
+  num_workers: 2
+  log_every_steps: 5
+  collapse_patience: 3                # stop if val reward margin std < 1e-3 this many evals in a row (0 = off)
+  learning_check:                     # stop early if best val acc is still below this at this step (ignored on shorter runs)
+    at_step: 150
+    min_val_acc: 0.54
+
+paths:
+  data_dir: data
+  output_root: experiments/results    # on Colab the notebook points this at Google Drive

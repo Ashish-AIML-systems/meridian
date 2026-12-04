@@ -1,0 +1,31 @@
+# LEARNING GATE: does the model actually learn on real data, step by step? (~10 min on a T4)
+# 3,000 pairs, effective batch 16 -> 188 optimizer steps, a validation pass every 25 steps, loss logged EVERY step.
+# Run through `python -m src.training.sanity --config configs/gate.yaml`, which also applies the thresholds below.
+# Do not start main/scale/full runs until this gate passes.
+base: base.yaml
+run_name: gate_3k
+
+data:
+  train_pairs: 3000
+  test_pairs: 500          # a sample is enough for a gate; the real runs score the full official test split
+
+train:
+  epochs: 1
+  batch_size: 4
+  grad_accum: 4            # effective batch 16 pairs: more optimizer steps from the same 3k pairs
+  eval_every_steps: 25
+  save_every_steps: 100000
+  log_every_steps: 1
+  learning_check:
+    at_step: 100
+    min_val_acc: 0.54
+
+gate:                      # thresholds used by src/training/sanity.py (engineering estimates, not tuned results)
+  min_val_acc: 0.57        # best val accuracy after 188 steps (1000 val pairs: one std error is about 1.6 points)
+  max_val_loss: 0.690      # val loss at that checkpoint must be below this (coin flip = 0.6931)
+  min_margin_std: 0.02     # rewards must differ across pairs (collapsed models sit at about 0.0003)
+  overfit_pairs: 4         # single-batch memorisation test
+  overfit_steps: 60
+  overfit_lr_encoder: 3.0e-5
+  overfit_lr_head: 3.0e-4
+  overfit_target_loss: 0.15

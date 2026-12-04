@@ -1,0 +1,10 @@
+# Make every checkout byte-identical regardless of OS: text files are always LF
+# (Windows git would otherwise convert to CRLF and show whole-file diffs, and the
+# README generator would then disagree with CI about what is "up to date").
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.zip  binary
+*.pt   binary
